@@ -1,0 +1,6 @@
+<%
+  labels  = { 'recipes'=>'🍳 Рецепти','ingredients'=>'🌿 Інгредієнти','places'=>'🍽️ Заклади','other'=>'📝 Інше' }
+  classes = { 'recipes'=>'badge--recipes','ingredients'=>'badge--ingredients','places'=>'badge--places','other'=>'badge--other' }
+  cat = post.category.to_s
+%>
+<span class="badge <%= classes.fetch(cat, 'badge--other') %>"><%= labels.fetch(cat, cat.capitalize) %></span>

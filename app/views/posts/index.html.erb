@@ -1,0 +1,52 @@
+<% content_for :title, "Всі записи" %>
+
+<section class="blog-hero anim-fade-in">
+  <p class="blog-hero__eyebrow">Кулінарний щоденник</p>
+  <h1 class="blog-hero__title">Рецепти, смаки &amp;<br><em>кавові відкриття</em></h1>
+  <p class="blog-hero__sub">Ділюся улюбленими стравами, враженнями від кав'ярень та кулінарними відкриттями</p>
+  <div class="hero-ornament">✦</div>
+</section>
+
+<div class="container">
+  <div class="toolbar">
+    <div class="filters">
+      <%= link_to "Всі",            posts_path,                          class: "filter-link #{params[:category].blank? ? 'active' : ''}" %>
+      <%= link_to "🍳 Рецепти",     posts_path(category: 'recipes'),     class: "filter-link #{params[:category]=='recipes'     ? 'active':''}" %>
+      <%= link_to "🌿 Інгредієнти", posts_path(category: 'ingredients'), class: "filter-link #{params[:category]=='ingredients' ? 'active':''}" %>
+      <%= link_to "🍽️ Заклади",    posts_path(category: 'places'),      class: "filter-link #{params[:category]=='places'      ? 'active':''}" %>
+      <%= link_to "📝 Інше",        posts_path(category: 'other'),       class: "filter-link #{params[:category]=='other'       ? 'active':''}" %>
+    </div>
+    <span class="toolbar__count"><%= @posts.size %> <%= @posts.size == 1 ? 'запис' : 'записів' %></span>
+  </div>
+
+  <% if @posts.any? %>
+    <div class="posts-list anim-fade-up">
+      <% @posts.each_with_index do |post, i| %>
+        <article class="post-card" style="animation-delay:<%= i * 0.06 %>s">
+          <div class="post-card__meta">
+            <%= render "category_badge", post: post %>
+            <span class="post-card__date">📅 <%= post.created_at.strftime("%-d %B %Y") %></span>
+          </div>
+          <h2 class="post-card__title"><%= post.title %></h2>
+          <p class="post-card__excerpt"><%= truncate(post.body, length: 170, separator: ' ') %></p>
+          <div class="post-card__footer">
+            <%= link_to post_path(post), class: "read-more" do %>Читати далі →<% end %>
+            <div class="post-card__actions">
+              <%= link_to "Редагувати", edit_post_path(post), class: "btn btn--outline btn--sm" %>
+              <%= button_to "Видалити", post_path(post), method: :delete,
+                    data: { confirm: "Видалити цей запис?" },
+                    class: "btn btn--danger btn--sm" %>
+            </div>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-state anim-fade-up">
+      <div class="empty-state__icon">🍵</div>
+      <h3 class="empty-state__title">Поки що порожньо</h3>
+      <p>Додайте перший рецепт і почніть кулінарний щоденник!</p>
+      <%= link_to "+ Перший запис", new_post_path, class: "btn btn--primary btn--lg" %>
+    </div>
+  <% end %>
+</div>

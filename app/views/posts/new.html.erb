@@ -1,0 +1,12 @@
+<% content_for :title, "Новий запис" %>
+<div class="container--narrow">
+  <div class="page-form anim-fade-up">
+    <div class="page-form__heading">
+      <p class="page-form__eyebrow">Створення запису</p>
+      <h1 class="page-form__title">✍️ Новий рецепт</h1>
+    </div>
+    <div class="form-card">
+      <%= render "form", post: @post %>
+    </div>
+  </div>
+</div>

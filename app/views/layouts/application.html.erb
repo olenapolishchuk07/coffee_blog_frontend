@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= content_for?(:title) ? "#{yield(:title)} — ☕ Кавовий Блог" : "☕ Кавовий Блог" %></title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+  <%= stylesheet_link_tag "application", media: "all" %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <%= link_to root_path, class: "site-header__logo" do %>
+        <span class="logo-cup">☕</span>
+        <span>Кавовий Блог</span>
+      <% end %>
+      <nav class="site-header__nav">
+        <%= link_to "Всі записи", posts_path, class: "btn btn--ghost btn--sm" %>
+        <%= link_to "+ Новий запис", new_post_path, class: "btn btn--primary btn--sm" %>
+      </nav>
+    </div>
+  </header>
+
+  <% if notice.present? %>
+    <div class="flash-wrap anim-slide-down">
+      <div class="flash flash--notice">✓&nbsp; <%= notice %></div>
+    </div>
+  <% end %>
+  <% if alert.present? %>
+    <div class="flash-wrap anim-slide-down">
+      <div class="flash flash--alert">⚠&nbsp; <%= alert %></div>
+    </div>
+  <% end %>
+
+  <%= yield %>
+
+  <footer class="site-footer">
+    ☕ Кавовий Блог &nbsp;·&nbsp; <%= Time.now.year %>
+  </footer>
+
+</body>
+</html>

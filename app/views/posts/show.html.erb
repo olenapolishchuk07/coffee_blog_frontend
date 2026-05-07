@@ -1,0 +1,31 @@
+<% content_for :title, @post.title %>
+
+<div class="container--narrow">
+  <div class="post-show anim-fade-up">
+
+    <%= link_to posts_path, class: "post-show__back" do %>← Всі записи<% end %>
+
+    <div class="post-show__header">
+      <div class="post-show__badge"><%= render "category_badge", post: @post %></div>
+      <h1 class="post-show__title"><%= @post.title %></h1>
+      <p class="post-show__meta">
+        📅 <%= @post.created_at.strftime("%-d %B %Y") %> &nbsp;·&nbsp;
+        ⏳ ~<%= [(@post.body.split.size / 150.0).ceil, 1].max %> хв читання
+      </p>
+    </div>
+
+    <div class="post-show__body-card">
+      <div class="post-show__body"><%= @post.body %></div>
+    </div>
+
+    <div class="post-show__actions">
+      <%= link_to "← Назад", posts_path, class: "btn btn--outline" %>
+      <span class="flex-space"></span>
+      <%= link_to "🖍 Редагувати", edit_post_path(@post), class: "btn btn--outline" %>
+      <%= button_to "✕ Видалити", post_path(@post), method: :delete,
+            data: { confirm: "Видалити цей запис?" },
+            class: "btn btn--danger" %>
+    </div>
+
+  </div>
+</div>
