@@ -1,0 +1,40 @@
+<%# app/views/posts/_form.html.erb %>
+<%= form_with(model: post, local: true) do |f| %>
+
+  <% if post.errors.any? %>
+    <div class="flash__msg flash__msg--alert" style="margin-bottom:1.2rem;">
+      <strong><%= post.errors.count %> помилок:</strong>
+      <ul style="margin-top:6px;padding-left:1.2rem;">
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title, "Назва страви / Заголовок" %>
+    <%= f.text_field :title, placeholder: "Що готуємо сьогодні?..." %>
+  </div>
+
+  <div class="field">
+    <%= f.label :category, "Категорія" %>
+    <%= f.select :category, [
+          ["🍳 Рецепти",          "recipes"],
+          ["🌿 Інгредієнти",      "ingredients"],
+          ["🍽️ Кав'ярні та Заклади", "places"],
+          ["📝 Інше",             "other"]
+        ] %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body, "Опис / Рецепт" %>
+    <%= f.text_area :body, rows: 8, placeholder: "Опишіть процес приготування або ваші враження..." %>
+  </div>
+
+  <div class="form-actions">
+    <%= link_to "Скасувати", posts_path, class: "btn" %>
+    <%= f.submit post.new_record? ? "Опублікувати ✓" : "Зберегти зміни ✓", class: "btn btn--primary" %>
+  </div>
+
+<% end %>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= content_for?(:title) ? yield(:title) : "☕ Смачні Нотатки" %></title>
+
+  <%# Підключаємо Google Fonts і стилі %>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <%= stylesheet_link_tag "application", "blog", media: "all" %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+    <%= javascript_importmap_tags %>
+</head>
+<body>
+
+  <header class="blog-header">
+    <div class="blog-header__inner">
+      <%= link_to "🍲 Смачні Нотатки", root_path, class: "blog-header__logo" %>
+      <%= link_to "+ Новий рецепт", new_post_path, class: "btn btn--primary" %>
+    </div>
+  </header>
+
+  <%# Flash повідомлення %>
+  <div class="flash">
+    <% if notice %>
+      <div class="flash__msg flash__msg--notice"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="flash__msg flash__msg--alert"><%= alert %></div>
+    <% end %>
+  </div>
+
+  <%= yield %>
+
+</body>
+</html>

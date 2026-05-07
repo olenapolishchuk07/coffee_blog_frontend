@@ -1,0 +1,8 @@
+<% content_for :title, "Редагувати: #{@post.title}" %>
+
+<div class="post-form">
+  <div class="post-form__card">
+    <h2 class="post-form__title">🖍 Редагувати запис</h2>
+    <%= render "form", post: @post %>
+  </div>
+</div>

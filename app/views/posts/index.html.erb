@@ -1,0 +1,67 @@
+<% content_for :title, "☕ Смачні Нотатки — Всі рецепти" %>
+
+<%# ── Hero ── %>
+<section class="blog-hero">
+  <h1 class="blog-hero__title">Кулінарний <span>щоденник</span></h1>
+  <p class="blog-hero__sub">Рецепти, враження від закладів та кулінарні відкриття</p>
+  <div class="blog-hero__divider"></div>
+</section>
+
+<main class="blog-main">
+
+  <%# ── Toolbar з фільтрами ── %>
+  <div class="toolbar">
+    <div class="filters">
+      <%= link_to "Всі",          posts_path,                         class: "filter-link #{params[:category].blank? ? 'active' : ''}" %>
+      <%= link_to "🍳 Рецепти",    posts_path(category: 'recipes'),    class: "filter-link #{params[:category] == 'recipes' ? 'active' : ''}" %>
+      <%= link_to "🌿 Інгредієнти",posts_path(category: 'ingredients'),class: "filter-link #{params[:category] == 'ingredients' ? 'active' : ''}" %>
+      <%= link_to "🍽️ Заклади",   posts_path(category: 'places'),     class: "filter-link #{params[:category] == 'places' ? 'active' : ''}" %>
+      <%= link_to "📝 Інше",       posts_path(category: 'other'),      class: "filter-link #{params[:category] == 'other' ? 'active' : ''}" %>
+    </div>
+  </div>
+
+  <%# ── Список постів ── %>
+  <% if @posts.any? %>
+    <div class="posts-list">
+      <% @posts.each do |post| %>
+        <article class="post-card" onclick="location.href='<%= post_path(post) %>'">
+
+          <div class="post-card__meta">
+            <%# Бейдж категорії %>
+            <% cat_labels = { 'recipes' => '🍳 Рецепти', 'ingredients' => '🌿 Інгредієнти',
+                              'places'  => '🍽️ Заклади',  'other'      => '📝 Інше' } %>
+            <% cat_cls    = { 'recipes' => 'cat--recipes', 'ingredients' => 'cat--ingredients',
+                              'places'  => 'cat--places',   'other'      => 'cat--other' } %>
+            <span class="post-card__cat <%= cat_cls[post.category] || 'cat--other' %>">
+              <%= cat_labels[post.category] || post.category %>
+            </span>
+            <span class="post-card__date">📅 <%= post.created_at.strftime("%-d %B %Y") %></span>
+          </div>
+
+          <h2 class="post-card__title"><%= post.title %></h2>
+          <p class="post-card__excerpt"><%= truncate(post.body, length: 160) %></p>
+
+          <div class="post-card__footer">
+            <span class="post-card__read">Читати далі →</span>
+            <div class="post-card__actions" onclick="event.stopPropagation()">
+              <%= link_to "🖍 Редагувати", edit_post_path(post), class: "btn btn--sm" %>
+              <%= link_to "❌ Видалити",   post_path(post),
+                    method: :delete,
+                    data: { confirm: "Видалити цей запис?" },
+                    class: "btn btn--sm btn--danger" %>
+            </div>
+          </div>
+
+        </article>
+      <% end %>
+    </div>
+
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-state__icon">🍽️</div>
+      <h3>Поки що нічого немає</h3>
+      <p>Додайте перший рецепт натиснувши кнопку вгорі!</p>
+    </div>
+  <% end %>
+
+</main>

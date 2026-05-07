@@ -1,0 +1,29 @@
+<% content_for :title, @post.title %>
+
+<% cat_labels = { 'recipes' => '🍳 Рецепти', 'ingredients' => '🌿 Інгредієнти',
+                  'places'  => '🍽️ Заклади',  'other'      => '📝 Інше' } %>
+<% cat_cls    = { 'recipes' => 'cat--recipes', 'ingredients' => 'cat--ingredients',
+                  'places'  => 'cat--places',   'other'      => 'cat--other' } %>
+
+<article class="post-show">
+  <%= link_to "← Повернутись", posts_path, class: "post-show__back" %>
+
+  <div class="post-show__cat">
+    <span class="post-card__cat <%= cat_cls[@post.category] || 'cat--other' %>">
+      <%= cat_labels[@post.category] || @post.category %>
+    </span>
+  </div>
+
+  <h1 class="post-show__title"><%= @post.title %></h1>
+  <p class="post-show__meta">📅 <%= @post.created_at.strftime("%-d %B %Y") %></p>
+
+  <div class="post-show__body"><%= @post.body %></div>
+
+  <div class="post-show__actions">
+    <%= link_to "🖍 Редагувати", edit_post_path(@post), class: "btn" %>
+    <%= link_to "❌ Видалити",   post_path(@post),
+          method: :delete,
+          data: { confirm: "Ви впевнені?" },
+          class: "btn btn--danger" %>
+  </div>
+</article>
